@@ -1,0 +1,35 @@
+---
+name: Bug Report
+about: Report a bug or unexpected behavior
+title: ''
+labels: 'bug'
+assignees: ''
+---
+
+## Description
+
+Brief description of the bug:
+
+## Command Run
+
+```bash
+uspto <command> <arguments>
+```
+
+## Expected Behavior
+
+What should have happened:
+
+## Actual Behavior
+
+What actually happened (include full output if possible):
+
+```
+Paste output here
+```
+
+## Environment
+
+- Python version: `python --version`
+- OS: [e.g. macOS 14.x, Ubuntu 22.04, Windows 11]
+- Installation method: [pipx / pip install]
