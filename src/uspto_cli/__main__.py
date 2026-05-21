@@ -57,20 +57,22 @@ def _request(path, method="GET", json_body=None):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
-        body = ""
+        body = {}
         try:
-            body = json.loads(e.read().decode()).get("message", "")
+            body = json.loads(e.read().decode())
         except Exception:
             pass
 
-        if e.code == 403:
+        if e.code == 403 or "token" in (body.get("message", "") + body.get("detailedMessage", "")).lower():
             print(f"HTTP {e.code}: Missing Authentication Token - check ~/.uspto_api_key", file=sys.stderr)
-        elif e.code == 404 and "token" in body.lower():
-            print(f"HTTP {e.code}: Missing Authentication Token", file=sys.stderr)
+        elif e.code == 404 and body:
+            detail = body.get("detailedMessage", body.get("message", "Not Found"))
+            msg = f"HTTP {e.code}: {detail}\n  (application may be non-public or not yet published)"
+            print(msg, file=sys.stderr)
         else:
             msg = f"HTTP {e.code} {e.reason}"
-            if body:
-                msg += f"\n  {body}"
+            if body.get("message"):
+                msg += f"\n  {body['message']}"
             print(msg, file=sys.stderr)
         sys.exit(1)
 
